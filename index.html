@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>心研通 PsychLink</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-header">
+      <div class="brand">
+        <h1>心研通 PsychLink</h1>
+        <p>心理学实验被试招募与信息平台</p>
+      </div>
+      <button id="roleToggle" class="role-toggle">切换到研究者端</button>
+    </header>
+
+    <main>
+      <section id="participantView">
+        <section class="panel search-panel">
+          <label for="searchInput" class="sr-only">搜索实验</label>
+          <input id="searchInput" type="text" placeholder="搜索实验名称 / 关键词 / 研究者" />
+          <div id="categoryTabs" class="chip-row"></div>
+          <div class="filters">
+            <label>
+              最低报酬(元)
+              <input id="payFilter" type="number" min="0" value="0" />
+            </label>
+            <label>
+              最长时长(分钟)
+              <input id="durationFilter" type="number" min="0" value="120" />
+            </label>
+            <label>
+              地点
+              <select id="locationFilter">
+                <option value="">全部</option>
+              </select>
+            </label>
+            <button id="resetFilters" class="ghost-btn">重置筛选</button>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel">
+            <h2>推荐实验</h2>
+            <div id="experimentList" class="card-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2>实验详情</h2>
+            <div id="experimentDetail" class="detail-empty">请选择一个实验查看详情</div>
+          </section>
+        </section>
+      </section>
+
+      <section id="researcherView" class="hidden">
+        <section class="panel">
+          <h2>发布新实验（4步向导）</h2>
+          <p class="helper-text">伦理备案号为必填项，未填写将无法发布。</p>
+          <div class="wizard-step-indicator">
+            <span data-step-dot="1" class="active">1. 基本信息</span>
+            <span data-step-dot="2">2. 被试要求</span>
+            <span data-step-dot="3">3. 时间与名额</span>
+            <span data-step-dot="4">4. 确认发布</span>
+          </div>
+
+          <form id="publishForm">
+            <div class="wizard-step active" data-step="1">
+              <label>实验标题<input name="title" required /></label>
+              <label>实验类型
+                <select name="type" required>
+                  <option value="">请选择</option>
+                  <option value="认知实验">认知实验</option>
+                  <option value="行为实验">行为实验</option>
+                  <option value="问卷">问卷</option>
+                  <option value="访谈">访谈</option>
+                </select>
+              </label>
+              <label>实验简介<textarea name="description" required></textarea></label>
+            </div>
+
+            <div class="wizard-step" data-step="2">
+              <label>年龄要求<input name="ageRequirement" placeholder="如 18-28岁" required /></label>
+              <label>其他条件<input name="conditions" placeholder="如 裸眼或矫正视力正常" required /></label>
+              <label>伦理备案号<input name="ethicsId" required placeholder="必填" /></label>
+            </div>
+
+            <div class="wizard-step" data-step="3">
+              <label>实验地点<input name="location" required /></label>
+              <label>实验时长(分钟)<input type="number" name="duration" min="5" required /></label>
+              <label>报酬(元)<input type="number" name="payment" min="0" required /></label>
+              <label>总名额<input type="number" name="slots" min="1" required /></label>
+            </div>
+
+            <div class="wizard-step" data-step="4">
+              <h3>发布预览</h3>
+              <div id="previewCard" class="preview"></div>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" id="prevStep" class="ghost-btn">上一步</button>
+              <button type="button" id="nextStep" class="primary-btn">下一步</button>
+              <button type="submit" id="publishBtn" class="primary-btn hidden">确认发布</button>
+              <button type="button" id="saveDraft" class="ghost-btn">保存草稿</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>已发布实验</h2>
+          <div id="researcherList" class="card-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="active">首页</button>
+      <button>发现</button>
+      <button>消息</button>
+      <button>我的</button>
+    </nav>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
